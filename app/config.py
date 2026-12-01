@@ -52,14 +52,17 @@ def load_config(overrides=None):
         if not (admin_password or admin_hash):
             admin_password = "admin12345"  # development only
 
+    on_vercel = bool(os.environ.get("VERCEL"))
+    default_data_dir = Path("/tmp") if on_vercel else (BASE_DIR / "data")
+
     cfg = {
         "ENV": env,
         "IS_PRODUCTION": production,
         "SECRET_KEY": secret,
         "DATABASE_URL": os.environ.get("DATABASE_URL", ""),
-        "DATABASE_PATH": os.environ.get("DATABASE_PATH", str(BASE_DIR / "data" / "amjewels.db")),
-        "UPLOAD_DIR": os.environ.get("UPLOAD_DIR", str(BASE_DIR / "data" / "uploads")),
-        "DB_POOL_SIZE": _int("DB_POOL_SIZE", 5),
+        "DATABASE_PATH": os.environ.get("DATABASE_PATH", str(default_data_dir / "amjewels.db")),
+        "UPLOAD_DIR": os.environ.get("UPLOAD_DIR", str(default_data_dir / "uploads")),
+        "DB_POOL_SIZE": _int("DB_POOL_SIZE", 2 if on_vercel else 5),
         "MAX_CONTENT_LENGTH": 6 * 1024 * 1024,
         "SESSION_COOKIE_HTTPONLY": True,
         "SESSION_COOKIE_SAMESITE": "Lax",

@@ -19,6 +19,7 @@ class Base(unittest.TestCase):
             "DATABASE_URL": test_pg_url,
             "DATABASE_PATH": os.path.join(self.tmp.name, "t.db"),
             "UPLOAD_DIR": os.path.join(self.tmp.name, "up"),
+            "STORAGE_TYPE": "local",
             "TESTING": True,
             "ADMIN_PASSWORD": "s3cret-pass",
             "ADMIN_PASSWORD_HASH": None,
@@ -175,7 +176,7 @@ class SecurityTests(Base):
         os.environ["APP_ENV"] = "production"
         try:
             with self.assertRaises(RuntimeError):
-                create_app({"DATABASE_PATH": os.path.join(self.tmp.name, "p.db")})
+                create_app({"DATABASE_URL": "", "DATABASE_PATH": os.path.join(self.tmp.name, "p.db")})
         finally:
             os.environ["APP_ENV"] = "development"
 
@@ -568,16 +569,22 @@ class ProductionAndMigrationTests(Base):
                     sys.modules[k] = v
 
     def test_production_s3_config_validation(self):
+        orig_env = {k: os.environ.get(k) for k in ("APP_ENV", "SECRET_KEY", "ADMIN_PASSWORD", "STORAGE_TYPE", "S3_ENDPOINT_URL", "S3_ACCESS_KEY", "S3_SECRET_KEY", "S3_BUCKET")}
         os.environ["APP_ENV"] = "production"
         os.environ["SECRET_KEY"] = "x" * 32
         os.environ["ADMIN_PASSWORD"] = "super-strong-password-123"
         os.environ["STORAGE_TYPE"] = "s3"
+        for k in ("S3_ENDPOINT_URL", "S3_ACCESS_KEY", "S3_SECRET_KEY", "S3_BUCKET"):
+            os.environ[k] = ""
         try:
             with self.assertRaises(RuntimeError):
-                create_app({"DATABASE_PATH": os.path.join(self.tmp.name, "p.db")})
+                create_app({"DATABASE_URL": "", "DATABASE_PATH": os.path.join(self.tmp.name, "p.db")})
         finally:
-            for k in ("APP_ENV", "SECRET_KEY", "ADMIN_PASSWORD", "STORAGE_TYPE"):
-                os.environ.pop(k, None)
+            for k, v in orig_env.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
 
 
 if __name__ == "__main__":
