@@ -586,6 +586,38 @@ class ProductionAndMigrationTests(Base):
                 else:
                     os.environ[k] = v
 
+    def test_vercel_rewrite_middleware_restores_path_and_query(self):
+        from werkzeug.test import Client
+        from werkzeug.wrappers import Response
+
+        orig_db_url = os.environ.get("DATABASE_URL")
+        os.environ["DATABASE_URL"] = ""
+        try:
+            from api.index import _VercelRewriteMiddleware
+        finally:
+            if orig_db_url is None:
+                os.environ.pop("DATABASE_URL", None)
+            else:
+                os.environ["DATABASE_URL"] = orig_db_url
+
+        mw = _VercelRewriteMiddleware(self.app.wsgi_app)
+        vc = Client(mw, Response)
+        r_home = vc.get("/api/index?__vercel_path=")
+        self.assertEqual(r_home.status_code, 200)
+        self.assertIn("AM JEWELS", r_home.get_data(as_text=True))
+
+        r_shop = vc.get("/api/index?__vercel_path=shop&category=Rings&q=aurelia")
+        self.assertEqual(r_shop.status_code, 200)
+        self.assertIn("Aurelia Orbit Solitaire Ring", r_shop.get_data(as_text=True))
+
+        r_css = vc.get("/api/index?__vercel_path=static/css/admin.css&v=3")
+        self.assertEqual(r_css.status_code, 200)
+        r_css.close()
+
+        r_health = vc.get("/api/index?__vercel_path=healthz")
+        self.assertEqual(r_health.status_code, 200)
+        self.assertEqual(r_health.get_json(), {"status": "ok"})
+
 
 if __name__ == "__main__":
     unittest.main()
