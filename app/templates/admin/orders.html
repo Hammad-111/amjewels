@@ -1,0 +1,17 @@
+{% extends 'admin/base.html' %}
+{% block title %}Orders{% endblock %}
+{% block content %}
+<h1>Orders <a class="btn small ghost" href="{{ url_for('admin.orders_csv') }}">Export CSV</a></h1>
+<form class="bar" method="get">
+  <select name="status" data-autosubmit><option value="">All statuses</option>{% for s in statuses %}<option {{ 'selected' if s == status }}>{{ s }}</option>{% endfor %}</select>
+  <input name="q" value="{{ q }}" placeholder="Order no, name or phone"><button class="btn small">Search</button>
+</form>
+<div class="card scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Items total</th><th>Payment</th><th>Status</th></tr></thead><tbody>
+{% for o in orders %}<tr>
+<td><a href="{{ url_for('admin.order_detail', oid=o.id) }}"><b>{{ o.order_no }}</b></a><br><small>{{ o.created_at|pkt }}</small></td>
+<td>{{ o.customer_name }}<br><small>{{ o.phone }} · {{ o.city }}</small></td>
+<td>{{ o.total|money }}</td><td>{{ o.payment_method }}<br><small>{{ o.payment_status }}</small></td>
+<td><span class="st {{ o.status|lower }}">{{ o.status }}</span></td></tr>
+{% else %}<tr><td colspan="5">No orders found.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

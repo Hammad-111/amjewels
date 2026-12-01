@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Checkout | AM Jewels{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="page-hero slim"><div class="wrap"><span class="kicker">Secure checkout</span><h1>Complete your order</h1></div></section>
+<section class="section tight">
+  <div class="wrap">
+    <div id="checkout-empty" class="empty" hidden>
+      <h3>Your bag is empty</h3><p>Add something beautiful first.</p>
+      <a class="btn btn-dark" href="{{ url_for('shop.shop') }}">Browse jewellery</a>
+    </div>
+    <form id="checkout-form" class="checkout" novalidate hidden>
+      <div class="co-main">
+        <fieldset class="panel">
+          <legend><span class="step">1</span> Delivery details</legend>
+          <div class="grid-2">
+            <label class="field"><span>Full name *</span><input name="name" autocomplete="name" required maxlength="80" placeholder="e.g. Areesha Malik"><em class="err"></em></label>
+            <label class="field"><span>Mobile number *</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25" placeholder="03XX-XXXXXXX"><em class="err"></em></label>
+          </div>
+          <label class="field"><span>Email <small>(optional)</small></span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com"><em class="err"></em></label>
+          <label class="field"><span>Complete address *</span><input name="address" autocomplete="street-address" required maxlength="250" placeholder="House #, street, area / block"><em class="err"></em></label>
+          <div class="grid-2">
+            <label class="field"><span>City *</span>
+              <select name="city" autocomplete="address-level2" required>
+                <option value="">Select city</option>
+                {% for c in cities %}<option value="{{ c }}">{{ c if c != 'Other City' else 'Other city in Pakistan' }}</option>{% endfor %}
+              </select><em class="err"></em></label>
+            <label class="field"><span>Postal code <small>(optional)</small></span><input name="postal" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="e.g. 54000"><em class="err"></em></label>
+          </div>
+          <label class="field"><span>Order notes <small>(optional)</small></span><textarea name="notes" rows="2" maxlength="400" placeholder="Ring size, gift message, delivery instructions"></textarea></label>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend><span class="step">2</span> Payment method</legend>
+          <label class="pay on"><input type="radio" name="payment" value="cod" checked>
+            <span><b>Cash on Delivery</b><small>Pay in cash when your parcel arrives, anywhere in Pakistan.</small></span><i class="pay-tag">Most popular</i></label>
+          <label class="pay"><input type="radio" name="payment" value="easypaisa">
+            <span><b>Easypaisa</b><small>Send to <strong>{{ cfg.EASYPAISA_NUMBER }}</strong> ({{ cfg.EASYPAISA_TITLE }}), then share the screenshot on WhatsApp. We dispatch after verifying.</small></span></label>
+          <label class="pay"><input type="radio" name="payment" value="bank">
+            <span><b>Bank transfer (IBFT / Raast)</b><small>Bank details are shown after you place the order. We dispatch after verifying.</small></span></label>
+          <em class="err" data-err-for="payment"></em>
+        </fieldset>
+      </div>
+
+      <aside class="co-side">
+        <div class="panel sticky">
+          <h2>Order summary</h2>
+          <div id="co-items" class="co-items"></div>
+          <div class="promo-row">
+            <input id="co-promo" placeholder="Promo code" autocomplete="off" maxlength="30" aria-label="Promo code">
+            <button type="button" class="btn btn-outline" id="co-promo-btn">Apply</button>
+          </div>
+          <p class="promo-msg" id="co-promo-msg" role="status"></p>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd id="t-sub"></dd></div>
+            <div id="t-disc-row" hidden class="good"><dt>Discount <span id="t-code"></span></dt><dd id="t-disc"></dd></div>
+            <div><dt>Shipping</dt><dd id="t-ship"></dd></div>
+            <div class="grand"><dt>Total</dt><dd id="t-total"></dd></div>
+          </dl>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="btn btn-gold block lg" type="submit" id="place-btn">{{ icon('lock') }} Place order</button>
+          <p class="muted small center">By placing your order you agree to our <a href="{{ url_for('shop.policy', key='terms') }}">Terms</a> and <a href="{{ url_for('shop.policy', key='returns') }}">Return policy</a>.</p>
+        </div>
+      </aside>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/checkout.js') }}?v=1" defer></script>{% endblock %}

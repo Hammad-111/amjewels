@@ -1,0 +1,39 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ o.order_no }}{% endblock %}
+{% block content %}
+<h1>{{ o.order_no }} <span class="st {{ o.status|lower }}">{{ o.status }}</span></h1>
+<div class="two">
+  <section class="card">
+    <h2>Customer</h2>
+    <p><b>{{ o.customer_name }}</b><br>{{ o.phone }}{% if o.email %} · {{ o.email }}{% endif %}<br>{{ o.address }}, {{ o.city }} {{ o.postal_code }}</p>
+    {% if o.notes %}<p class="note"><b>Customer note:</b> {{ o.notes }}</p>{% endif %}
+    <p class="btn-row">
+      <a class="btn small" target="_blank" rel="noopener" href="https://wa.me/{{ wa_phone }}?text={{ ('Assalam o Alaikum ' ~ o.customer_name ~ ', this is AM Jewels regarding your order ' ~ o.order_no ~ ' (' ~ (o.total|money) ~ '). Please confirm your address and availability for delivery.')|urlencode }}">WhatsApp customer</a>
+      <a class="btn small ghost" href="tel:{{ o.phone }}">Call</a>
+      <a class="btn small ghost" target="_blank" href="{{ url_for('admin.order_slip', oid=o.id) }}">Print packing slip</a>
+    </p>
+    <h2>Items</h2>
+    <table><tbody>{% for it in items %}<tr><td>{{ it.name }} × {{ it.qty }}</td><td class="r">{{ (it.unit_price*it.qty)|money }}</td></tr>{% endfor %}
+      <tr><td>Subtotal</td><td class="r">{{ o.subtotal|money }}</td></tr>
+      {% if o.discount %}<tr><td>Discount ({{ o.promo_code }})</td><td class="r">− {{ o.discount|money }}</td></tr>{% endif %}
+      <tr><td>Shipping</td><td class="r">{{ o.shipping|money }}</td></tr>
+      <tr><td><b>Total to collect</b> ({{ o.payment_method }})</td><td class="r"><b>{{ o.total|money }}</b></td></tr></tbody></table>
+    <h2>History</h2>
+    <ul class="hist">{% for e in events %}<li><b>{{ e.status }}</b> – {{ e.note }} <small>{{ e.created_at|pkt }}</small></li>{% endfor %}</ul>
+  </section>
+  <section class="card">
+    <h2>Update order</h2>
+    <form method="post" class="stack">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label>Order status<select name="status">{% for s in statuses %}<option {{ 'selected' if s == o.status }}>{{ s }}</option>{% endfor %}</select></label>
+      <label>Payment status<select name="payment_status">{% for s in pay_statuses %}<option {{ 'selected' if s == o.payment_status }}>{{ s }}</option>{% endfor %}</select></label>
+      <label>Courier<input name="courier" value="{{ o.courier or '' }}" placeholder="TCS / Leopards / PostEx" maxlength="40"></label>
+      <label>Tracking number<input name="tracking_number" value="{{ o.tracking_number or '' }}" maxlength="60"></label>
+      <label>Note shown to customer (optional)<input name="event_note" maxlength="200" placeholder="e.g. Out for delivery today"></label>
+      <label>Private notes<textarea name="admin_notes" rows="3" maxlength="600">{{ o.admin_notes or '' }}</textarea></label>
+      <button class="btn">Save changes</button>
+      <p class="muted small">Cancelling or marking Returned puts the items back in stock automatically.</p>
+    </form>
+  </section>
+</div>
+{% endblock %}

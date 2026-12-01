@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% from '_card.html' import card %}
+{% block title %}{{ (col or cat or 'All Jewellery') }} – Shop | AM Jewels{% endblock %}
+{% block desc %}Shop tarnish-free, waterproof gold-plated stainless steel {{ (cat or 'jewellery')|lower }} from AM Jewels. Cash on Delivery across Pakistan.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">Collection</span>
+    <h1>{{ col or cat or 'All stainless steel jewellery' }}</h1>
+    <p>{{ products|length }} piece{{ 's' if products|length != 1 }} · 18K gold PVD on 316L stainless steel</p>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap">
+    <form class="filters" method="get" action="{{ url_for('shop.shop') }}" id="filter-form">
+      <div class="chips" role="group" aria-label="Category">
+        <a class="chip {{ 'on' if not cat and not col }}" href="{{ url_for('shop.shop') }}">All</a>
+        {% for c in categories %}<a class="chip {{ 'on' if cat == c }}" href="{{ url_for('shop.shop', category=c, sort=sort if sort != 'featured' else None) }}">{{ c }}</a>{% endfor %}
+      </div>
+      <div class="filter-right">
+        {% if cat %}<input type="hidden" name="category" value="{{ cat }}">{% endif %}
+        <select name="collection" aria-label="Collection" data-autosubmit>
+          <option value="">All collections</option>
+          {% for c in collections %}<option value="{{ c }}" {{ 'selected' if col == c }}>{{ c }}</option>{% endfor %}
+        </select>
+        <select name="sort" aria-label="Sort" data-autosubmit>
+          <option value="featured" {{ 'selected' if sort == 'featured' }}>Featured</option>
+          <option value="newest" {{ 'selected' if sort == 'newest' }}>Newest</option>
+          <option value="price-asc" {{ 'selected' if sort == 'price-asc' }}>Price: low to high</option>
+          <option value="price-desc" {{ 'selected' if sort == 'price-desc' }}>Price: high to low</option>
+        </select>
+        <input type="search" name="q" value="{{ q }}" placeholder="Search" aria-label="Search products" maxlength="60">
+      </div>
+    </form>
+    {% if products %}
+    <div class="grid products">{% for p in products %}<div class="reveal">{{ card(p) }}</div>{% endfor %}</div>
+    {% else %}
+    <div class="empty"><h3>No pieces found</h3><p>Try a different category or search.</p><a class="btn btn-dark" href="{{ url_for('shop.shop') }}">Clear filters</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

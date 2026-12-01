@@ -1,0 +1,10 @@
+{% extends 'admin/base.html' %}
+{% block title %}Messages{% endblock %}
+{% block content %}
+<h1>Messages</h1>
+{% for m in messages %}<section class="card {{ '' if m.is_read else 'unread' }}">
+<p><b>{{ m.name }}</b> <small>{{ m.created_at|pkt }}</small><br><small>{{ m.email }} {{ m.phone }}</small></p><p class="pre">{{ m.body }}</p>
+<form method="post" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ m.id }}">
+<button class="btn small ghost">{{ 'Mark unread' if m.is_read else 'Mark read' }}</button> <button name="action" value="delete" class="btn small danger" data-confirm="Delete this message?">Delete</button></form></section>
+{% else %}<p class="muted">No messages yet.</p>{% endfor %}
+{% endblock %}

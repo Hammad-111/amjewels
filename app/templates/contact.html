@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Contact AM Jewels{% endblock %}
+{% block content %}
+<section class="page-hero slim"><div class="wrap"><span class="kicker">We would love to help</span><h1>Contact us</h1></div></section>
+<section class="section tight">
+  <div class="wrap split">
+    <div class="contact-cards">
+      <a class="panel c-card" href="{{ wa_link }}" target="_blank" rel="noopener noreferrer">{{ icon('chat') }}<div><b>WhatsApp concierge</b><span>{{ cfg.PHONE_DISPLAY }}</span><small>Fastest reply</small></div></a>
+      <a class="panel c-card" href="tel:{{ cfg.PHONE_DISPLAY|replace('-','') }}">{{ icon('phone') }}<div><b>Call us</b><span>{{ cfg.PHONE_DISPLAY }}</span></div></a>
+      <a class="panel c-card" href="mailto:{{ cfg.CONTACT_EMAIL }}">{{ icon('mail') }}<div><b>Email</b><span>{{ cfg.CONTACT_EMAIL }}</span></div></a>
+      <a class="panel c-card" href="https://www.instagram.com/{{ cfg.INSTAGRAM_HANDLE }}" target="_blank" rel="noopener noreferrer">{{ icon('insta') }}<div><b>Instagram</b><span>@{{ cfg.INSTAGRAM_HANDLE }}</span></div></a>
+    </div>
+    <form method="post" class="panel" novalidate>
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <h2>Send a message</h2>
+      {% if sent %}<p class="notice ok">Thank you! We received your message and will reply soon.</p>{% endif %}
+      {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+      <label class="field"><span>Name *</span><input name="name" required maxlength="80" autocomplete="name"></label>
+      <div class="grid-2">
+        <label class="field"><span>Email</span><input name="email" type="email" maxlength="120" autocomplete="email"></label>
+        <label class="field"><span>Phone</span><input name="phone" type="tel" maxlength="25" autocomplete="tel"></label>
+      </div>
+      <label class="field"><span>Message *</span><textarea name="message" rows="5" required maxlength="1500"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-gold block" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

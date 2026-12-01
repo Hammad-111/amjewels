@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} | AM Jewels{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap narrow center">
+  <p class="err-code">{{ code }}</p><h1>{{ title }}</h1><p class="muted">{{ message }}</p>
+  <p class="mt"><a class="btn btn-gold" href="{{ url_for('shop.home') }}">Back to home</a></p>
+</div></section>
+{% endblock %}

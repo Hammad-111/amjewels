@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Order {{ order.order_no }} confirmed | AM Jewels{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <div class="panel thanks" data-clear-cart>
+      <div class="tick">{{ icon('check') }}</div>
+      <h1>Thank you, {{ order.customer_name.split()[0] }}!</h1>
+      <p class="muted">Your order has been received. We will call or WhatsApp you shortly to confirm before dispatch.</p>
+      <div class="order-id"><small>Order ID</small><b>{{ order.order_no }}</b></div>
+
+      {% if order.payment_method == 'Easypaisa' %}
+      <div class="notice"><b>Complete your payment</b><p>Send <strong>{{ order.total|money }}</strong> to Easypaisa <strong>{{ cfg.EASYPAISA_NUMBER }}</strong> ({{ cfg.EASYPAISA_TITLE }}) and share the screenshot with your Order ID on WhatsApp. We dispatch after verifying.</p></div>
+      {% elif order.payment_method == 'Bank Transfer' %}
+      <div class="notice"><b>Complete your payment</b>
+        {% if cfg.BANK_DETAILS %}<p>Transfer <strong>{{ order.total|money }}</strong> to: <strong>{{ cfg.BANK_DETAILS }}</strong>. Then share the receipt with your Order ID on WhatsApp.</p>
+        {% else %}<p>Message us on WhatsApp with your Order ID and we will send our bank details for <strong>{{ order.total|money }}</strong>.</p>{% endif %}</div>
+      {% endif %}
+
+      <table class="summary">
+        {% for it in items %}<tr><td>{{ it.name }} × {{ it.qty }}</td><td>{{ (it.unit_price * it.qty)|money }}</td></tr>{% endfor %}
+        {% if order.discount %}<tr class="good"><td>Discount ({{ order.promo_code }})</td><td>− {{ order.discount|money }}</td></tr>{% endif %}
+        <tr><td>Shipping</td><td>{{ 'Free' if order.shipping == 0 else order.shipping|money }}</td></tr>
+        <tr class="grand"><td>Total ({{ order.payment_method }})</td><td>{{ order.total|money }}</td></tr>
+      </table>
+      <p class="small muted">Deliver to: {{ order.address }}, {{ order.city }} · {{ order.phone }}</p>
+
+      <div class="hero-cta center-row">
+        <a class="btn btn-gold" href="{{ wa_link }}?text={{ ('Hi AM Jewels, my order ID is ' ~ order.order_no)|urlencode }}" target="_blank" rel="noopener noreferrer">{{ icon('chat') }} Message us on WhatsApp</a>
+        <a class="btn btn-outline" href="{{ url_for('shop.track') }}">Track order</a>
+      </div>
+      <p class="small muted">Save your Order ID and the phone number you used. You will need both to track your parcel.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'admin/base.html' %}
+{% block title %}Reviews{% endblock %}
+{% block content %}
+<h1>Customer reviews</h1>
+<p class="muted">Only add genuine reviews from real customers. Reviews switched on here appear on the home page.</p>
+{% for r in reviews %}<section class="card"><p><b>{{ r.name }}</b>{% if r.city %} · {{ r.city }}{% endif %} · {{ '★' * r.rating }}</p><p>{{ r.body }}</p>
+<form method="post" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ r.id }}">
+<button name="action" value="toggle" class="btn small {{ '' if r.active else 'ghost' }}">{{ 'Showing' if r.active else 'Hidden' }}</button>
+<button name="action" value="delete" class="btn small danger" data-confirm="Delete review?">Delete</button></form></section>{% endfor %}
+<form method="post" class="card stack wide"><h2>Add review</h2><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="add">
+<div class="cols"><label>Name<input name="name" required maxlength="60"></label><label>City<input name="city" maxlength="40"></label><label>Stars<select name="rating"><option>5</option><option>4</option><option>3</option></select></label></div>
+<label>Review<textarea name="body" rows="3" required maxlength="400"></textarea></label><button class="btn">Add review</button></form>
+{% endblock %}

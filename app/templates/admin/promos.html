@@ -1,0 +1,13 @@
+{% extends 'admin/base.html' %}
+{% block title %}Promo codes{% endblock %}
+{% block content %}
+<h1>Promo codes</h1>
+<div class="card scroll"><table><thead><tr><th>Code</th><th>Discount</th><th>Min order</th><th>Used</th><th></th></tr></thead><tbody>
+{% for p in promos %}<tr><td><b>{{ p.code }}</b></td><td>{{ p.percent }}%</td><td>{{ p.min_subtotal|money }}</td><td>{{ p.used_count }}{% if p.max_uses %} / {{ p.max_uses }}{% endif %}</td>
+<td><form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="toggle"><input type="hidden" name="id" value="{{ p.id }}"><button class="btn small {{ '' if p.active else 'ghost' }}">{{ 'Active' if p.active else 'Off' }}</button></form></td></tr>{% endfor %}</tbody></table></div>
+<form method="post" class="card stack wide"><h2>Add code</h2>
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input type="hidden" name="action" value="add">
+<div class="cols"><label>Code<input name="code" required maxlength="30" placeholder="EID15"></label><label>Percent off<input name="percent" type="number" min="1" max="90" required></label>
+<label>Min order (Rs.)<input name="min_subtotal" type="number" min="0" value="0"></label><label>Max uses (blank = unlimited)<input name="max_uses" type="number" min="1"></label></div>
+<button class="btn">Add promo code</button></form>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'admin/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stats">
+  <a class="stat" href="{{ url_for('admin.orders', status='Pending') }}"><b>{{ stats.pending }}</b><span>Pending orders</span></a>
+  <div class="stat"><b>{{ stats.today }}</b><span>Orders today (PKT)</span></div>
+  <div class="stat"><b>{{ stats.revenue_month|money }}</b><span>Sales this month</span></div>
+  <a class="stat" href="{{ url_for('admin.messages') }}"><b>{{ stats.unread }}</b><span>Unread messages</span></a>
+</div>
+<div class="two">
+  <section class="card"><h2>Recent orders</h2>
+    <div class="scroll">
+      <table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>
+      {% for o in recent %}<tr><td><a href="{{ url_for('admin.order_detail', oid=o.id) }}">{{ o.order_no }}</a><br><small>{{ o.created_at|pkt }}</small></td><td>{{ o.customer_name }}<br><small>{{ o.city }}</small></td><td>{{ o.total|money }}</td><td><span class="st {{ o.status|lower }}">{{ o.status }}</span></td></tr>
+      {% else %}<tr><td colspan="4">No orders yet.</td></tr>{% endfor %}</tbody></table>
+    </div>
+  </section>
+  <section class="card"><h2>Low stock (5 or fewer)</h2>
+    {% for p in low %}<p><a href="{{ url_for('admin.product_form', pid=p.id) }}">{{ p.name }}</a> <span class="st {{ 'cancelled' if p.stock == 0 else 'pending' }}">{{ p.stock }} left</span></p>{% else %}<p class="muted">All products are well stocked.</p>{% endfor %}</section>
+</div>
+<section class="card"><h2>Backup &amp; export</h2>
+  {% if is_postgres %}
+  <p class="muted small">Backups are handled by your database provider (enable daily backups in your Supabase / PostgreSQL dashboard). You can also export a ZIP of all tables as CSVs anytime.</p>
+  <div class="btn-row">
+    <a class="btn small" href="{{ url_for('admin.export_zip') }}">Export all data (CSV ZIP)</a>
+    <a class="btn small ghost" href="{{ url_for('admin.orders_csv') }}">Export orders CSV</a>
+  </div>
+  {% else %}
+  <p class="muted small">Download a copy of your whole shop database (orders, products, customers). Do this weekly and keep it somewhere safe.</p>
+  <div class="btn-row">
+    <form method="post" action="{{ url_for('admin.backup') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small">Download backup (.db)</button></form>
+    <a class="btn small ghost" href="{{ url_for('admin.export_zip') }}">Export CSV ZIP</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

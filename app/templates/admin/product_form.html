@@ -1,0 +1,29 @@
+{% extends 'admin/base.html' %}
+{% block title %}{{ 'Edit' if pid else 'New' }} product{% endblock %}
+{% block content %}
+<h1>{{ 'Edit product' if pid else 'New product' }}</h1>
+<form method="post" enctype="multipart/form-data" class="card stack wide">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <label>Name<input name="name" value="{{ p.name or '' }}" required maxlength="120"></label>
+  <div class="cols">
+    <label>Category<select name="category">{% for c in categories %}<option {{ 'selected' if c == p.category }}>{{ c }}</option>{% endfor %}</select></label>
+    <label>Price (Rs.)<input name="price" type="number" min="0" value="{{ p.price if p.price is not none else '' }}" required></label>
+    <label>Old price (optional)<input name="old_price" type="number" min="0" value="{{ p.old_price or '' }}"></label>
+    <label>Stock<input name="stock" type="number" min="0" value="{{ p.stock if p.stock is not none else 20 }}" required></label>
+  </div>
+  <fieldset><legend>Collections</legend>{% for c in collections %}<label class="chk"><input type="checkbox" name="collections" value="{{ c }}" {{ 'checked' if c in selected }}> {{ c }}</label>{% endfor %}</fieldset>
+  <label>Badge (e.g. New, Sale)<input name="badge" value="{{ p.badge or '' }}" maxlength="30"></label>
+  <label>Material<input name="material" value="{{ p.material or '' }}" maxlength="160"></label>
+  <label>Description<textarea name="description" rows="4" maxlength="800">{{ p.description or '' }}</textarea></label>
+  <div class="imgbox">{% if image %}<img class="thumb big" src="{{ image }}" alt="">{% endif %}
+    <div><label>Upload photo (JPG/PNG/WEBP, max 6 MB)<input type="file" name="image_file" accept="image/jpeg,image/png,image/webp"></label>
+    <label>…or image URL<input name="image_url" value="{{ image or '' }}" maxlength="500"></label></div></div>
+  <label class="chk"><input type="checkbox" name="active" {{ 'checked' if p.active else '' }}> Visible in store</label>
+  <button class="btn">Save product</button>
+</form>
+{% if pid %}
+<form method="post" action="{{ url_for('admin.product_delete', pid=pid) }}" class="card wide"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <h2>Danger zone</h2><p class="muted small">Deleting removes this product from the shop for good. Past orders keep their own copy of the name and price. To just stop selling it, untick “Visible in store” above instead.</p>
+  <button class="btn danger" data-confirm="Delete this product permanently?">Delete product</button></form>
+{% endif %}
+{% endblock %}

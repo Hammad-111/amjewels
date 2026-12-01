@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% from '_card.html' import card %}
+{% block title %}{{ p.name }} | AM Jewels{% endblock %}
+{% block desc %}{{ p.description|truncate(150) }} {{ p.price|money }} · Cash on Delivery in Pakistan.{% endblock %}
+{% block og_image %}{% if (p.image or '').startswith('http') %}<meta property="og:image" content="{{ p.image }}">{% else %}<meta property="og:image" content="{{ cfg.SITE_URL }}{{ p.image }}">{% endif %}{% endblock %}
+{% block head %}
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Product","name":p.name,"image":p.image,"description":p.description,"brand":{"@type":"Brand","name":"AM Jewels"},"material":p.material,"offers":{"@type":"Offer","priceCurrency":"PKR","price":p.price,"availability":"https://schema.org/InStock" if p.stock>0 else "https://schema.org/OutOfStock","url":cfg.SITE_URL+request.path}}|tojson }}</script>
+{% endblock %}
+{% block content %}
+<section class="section tight">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ url_for('shop.home') }}">Home</a> / <a href="{{ url_for('shop.shop', category=p.category) }}">{{ p.category }}</a> / <span>{{ p.name }}</span></nav>
+    <div class="pdp">
+      <div class="pdp-media" data-tilt data-tilt-max="5">
+        <img src="{{ p.image }}" alt="{{ p.name }}" width="900" height="900">
+        {% if p.badge %}<span class="tag">{{ p.badge }}</span>{% endif %}
+        <span class="glare"></span>
+      </div>
+      <div class="pdp-info">
+        <span class="eyebrow">{{ p.category }}</span>
+        <h1>{{ p.name }}</h1>
+        <div class="price big"><b>{{ p.price|money }}</b>{% if p.old_price %}<s>{{ p.old_price|money }}</s><span class="save">Save {{ p.discount_pct }}%</span>{% endif %}</div>
+        <p class="muted">{{ p.description }}</p>
+        <p class="material">{{ icon('sparkle') }} {{ p.material }}</p>
+        {% if p.stock <= 0 %}<p class="stock out">Currently sold out</p>
+        {% elif p.stock <= 5 %}<p class="stock low">Only {{ p.stock }} left in stock</p>
+        {% else %}<p class="stock ok">{{ icon('check') }} In stock</p>{% endif %}
+        <div class="buy-row">
+          <div class="qty" data-qty-box>
+            <button type="button" data-qty-dec aria-label="Decrease">{{ icon('minus') }}</button>
+            <input type="number" value="1" min="1" max="{{ [p.stock, cfg.MAX_QTY_PER_ITEM]|min }}" id="pdp-qty" aria-label="Quantity" inputmode="numeric">
+            <button type="button" data-qty-inc aria-label="Increase">{{ icon('plus') }}</button>
+          </div>
+          <button class="btn btn-gold grow" type="button" data-add="{{ p.id }}" data-qty-from="#pdp-qty" {% if p.stock <= 0 %}disabled{% endif %}>{{ icon('bag') }} Add to bag</button>
+        </div>
+        <button class="btn btn-dark block" type="button" data-add="{{ p.id }}" data-qty-from="#pdp-qty" data-then="checkout" {% if p.stock <= 0 %}disabled{% endif %}>Buy it now</button>
+        <ul class="assure">
+          <li>{{ icon('truck') }} Cash on Delivery · free delivery over {{ cfg.FREE_SHIPPING_THRESHOLD|money }}</li>
+          <li>{{ icon('drop') }} Waterproof &amp; tarnish-free</li>
+          <li>{{ icon('refresh') }} 7-day exchange on damage or size</li>
+          <li>{{ icon('gift') }} Signature gift-ready packaging</li>
+        </ul>
+        <a class="link" href="{{ wa_link }}?text={{ ('Hi AM Jewels, I have a question about ' ~ p.name)|urlencode }}" target="_blank" rel="noopener noreferrer">Questions? Chat with us on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% if related %}
+<section class="section section-tint">
+  <div class="wrap">
+    <header class="section-head"><span class="eyebrow">Pair it with</span><h2>You may also love</h2></header>
+    <div class="grid products">{% for r in related %}<div>{{ card(r) }}</div>{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

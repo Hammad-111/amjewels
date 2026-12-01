@@ -1,0 +1,182 @@
+[
+ {
+  "id": 1,
+  "name": "Aurelia Orbit Solitaire Ring",
+  "category": "Rings",
+  "collections": [
+   "New Arrivals",
+   "Best Sellers"
+  ],
+  "price": 1450,
+  "oldPrice": 1850,
+  "badge": "Best Seller",
+  "material": "316L Stainless Steel • 18K Gold PVD",
+  "description": "Inspired by celestial orbits, this waterproof solitaire ring delivers effortless brilliance without ever tarnishing.",
+  "image": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80"
+ },
+ {
+  "id": 2,
+  "name": "Luna Croissant Dome Hoops",
+  "category": "Earrings",
+  "collections": [
+   "Under Rs. 1,000",
+   "Best Sellers"
+  ],
+  "price": 950,
+  "oldPrice": 1250,
+  "badge": "Under Rs. 1,000",
+  "material": "Hollow Lightweight 316L Steel • 18K Gold",
+  "description": "Sculpted twisted dome hoops engineered to be featherlight on your ears and 100% shower-safe.",
+  "image": "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=80"
+ },
+ {
+  "id": 3,
+  "name": "Celestial Four-Point Clover Bracelet",
+  "category": "Bracelets",
+  "collections": [
+   "Best Sellers",
+   "Gift Collection"
+  ],
+  "price": 1650,
+  "oldPrice": 2100,
+  "badge": "Best Seller",
+  "material": "316L Stainless Steel • Mother of Pearl Inlay",
+  "description": "Five luminous four-point star motifs set along a delicate 18K gold-plated chain with adjustable clasp.",
+  "image": "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=700&q=80"
+ },
+ {
+  "id": 4,
+  "name": "Seraphina Herringbone Snake Chain",
+  "category": "Necklaces",
+  "collections": [
+   "New Arrivals",
+   "Best Sellers"
+  ],
+  "price": 1550,
+  "oldPrice": null,
+  "badge": "New",
+  "material": "Liquid-Shine Flat Snake Steel • 18K Gold",
+  "description": "Drapes like liquid gold across the collarbone. Sweat-proof, kink-resistant, and perfect for layering.",
+  "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80"
+ },
+ {
+  "id": 5,
+  "name": "Dainty Starburst Minimalist Studs",
+  "category": "Earrings",
+  "collections": [
+   "Under Rs. 1,000",
+   "New Arrivals"
+  ],
+  "price": 850,
+  "oldPrice": 1100,
+  "badge": "Under Rs. 1,000",
+  "material": "Hypoallergenic 316L Steel • CZ Crystal",
+  "description": "Everyday sparkle studs inspired by the AM Jewels four-point star emblem. Safe for sensitive ears.",
+  "image": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80"
+ },
+ {
+  "id": 6,
+  "name": "Empress Signature Velvet Gift Box Set",
+  "category": "Gift Sets",
+  "collections": [
+   "Gift Collection",
+   "Best Sellers"
+  ],
+  "price": 3450,
+  "oldPrice": 4200,
+  "badge": "Gift Set",
+  "material": "3-Piece Necklace, Hoops & Cuff Set",
+  "description": "Includes our bestselling Herringbone Necklace, Dome Hoops, and Cartier-inspired Love Bangle in a luxury keepsake box.",
+  "image": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80"
+ },
+ {
+  "id": 7,
+  "name": "Étoile Twisted Rope Stacking Ring",
+  "category": "Rings",
+  "collections": [
+   "Under Rs. 1,000",
+   "Sale Collection"
+  ],
+  "price": 890,
+  "oldPrice": 1200,
+  "badge": "Under Rs. 1,000",
+  "material": "316L Stainless Steel • 18K Gold Plated",
+  "description": "Delicate braided gold band designed to wear solo or stacked alongside your favourite statement rings.",
+  "image": "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80"
+ },
+ {
+  "id": 8,
+  "name": "Sovereign Roman Numeral Bangle",
+  "category": "Bracelets",
+  "collections": [
+   "New Arrivals",
+   "Sale Collection"
+  ],
+  "price": 1790,
+  "oldPrice": 2350,
+  "badge": "Sale",
+  "material": "Solid 316L Stainless Steel • Hinge Clasp",
+  "description": "Architectural oval cuff bangle with engraved Roman numerals and concealed click closure.",
+  "image": "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80"
+ },
+ {
+  "id": 9,
+  "name": "Soleil Sunburst Medallion Pendant",
+  "category": "Necklaces",
+  "collections": [
+   "New Arrivals",
+   "Gift Collection"
+  ],
+  "price": 1690,
+  "oldPrice": null,
+  "badge": "New",
+  "material": "316L Stainless Steel • 18K Gold PVD",
+  "description": "Coin medallion embossed with radiant sunbeams on an 18-inch + 2-inch extender chain.",
+  "image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=80"
+ },
+ {
+  "id": 10,
+  "name": "Vespera Pearl Drop Huggies",
+  "category": "Earrings",
+  "collections": [
+   "Gift Collection",
+   "Sale Collection"
+  ],
+  "price": 1290,
+  "oldPrice": 1650,
+  "badge": "Sale",
+  "material": "316L Stainless Steel • Freshwater Pearl",
+  "description": "Detachable luminous pearls suspended from classic 18K gold huggie hoops for two-in-one styling.",
+  "image": "https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=700&q=80"
+ },
+ {
+  "id": 11,
+  "name": "Amour Minimalist Paperclip Anklet",
+  "category": "Bracelets",
+  "collections": [
+   "Under Rs. 1,000",
+   "Sale Collection"
+  ],
+  "price": 950,
+  "oldPrice": 1300,
+  "badge": "Under Rs. 1,000",
+  "material": "Waterproof 316L Steel • 18K Gold",
+  "description": "Sleek elongated paperclip links built for beach days, showers, and everyday ankle elegance.",
+  "image": "https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=700&q=80"
+ },
+ {
+  "id": 12,
+  "name": "Nocturne Duo Ring & Stud Gift Duo",
+  "category": "Gift Sets",
+  "collections": [
+   "Gift Collection",
+   "New Arrivals"
+  ],
+  "price": 2150,
+  "oldPrice": 2600,
+  "badge": "Gift Set",
+  "material": "316L Stainless Steel • Velvet Gift Box",
+  "description": "A thoughtful gift pairing our Aurelia Orbit Ring with Starburst Studs and a personalized handwritten note card.",
+  "image": "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=700&q=80"
+ }
+]

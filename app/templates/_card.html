@@ -1,0 +1,21 @@
+{% macro card(p) %}
+<article class="card" data-tilt>
+  <a class="card-media" href="{{ url_for('shop.product', slug=p.slug) }}" aria-label="{{ p.name }}">
+    <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" width="700" height="700">
+    {% if p.stock <= 0 %}<span class="tag tag-dark">Sold out</span>
+    {% elif p.badge %}<span class="tag">{{ p.badge }}</span>{% endif %}
+    {% if p.discount_pct and p.stock > 0 %}<span class="tag tag-off">-{{ p.discount_pct }}%</span>{% endif %}
+    <span class="glare"></span>
+  </a>
+  <button class="qv-btn" type="button" data-quick="{{ p.id }}" aria-label="Quick view {{ p.name }}"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+  <div class="card-body">
+    <span class="eyebrow">{{ p.category }}</span>
+    <h3><a href="{{ url_for('shop.product', slug=p.slug) }}">{{ p.name }}</a></h3>
+    <div class="price"><b>{{ p.price|money }}</b>{% if p.old_price %}<s>{{ p.old_price|money }}</s>{% endif %}</div>
+    {% if 0 < p.stock <= 5 %}<p class="low">Only {{ p.stock }} left</p>{% endif %}
+    <button class="btn btn-dark block" type="button" data-add="{{ p.id }}" {% if p.stock <= 0 %}disabled{% endif %}>
+      {% if p.stock <= 0 %}Sold out{% else %}<svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg> Add to bag{% endif %}
+    </button>
+  </div>
+</article>
+{% endmacro %}

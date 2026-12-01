@@ -1,0 +1,14 @@
+{% extends 'admin/base.html' %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<h1>Products <a class="btn small" href="{{ url_for('admin.product_form') }}">+ New product</a></h1>
+<div class="card scroll"><table><thead><tr><th></th><th>Product</th><th>Price</th><th>Stock</th><th>Visible</th></tr></thead><tbody>
+{% for p in products %}<tr>
+<td><img class="thumb" src="{{ p.image }}" alt=""></td>
+<td><a href="{{ url_for('admin.product_form', pid=p.id) }}"><b>{{ p.name }}</b></a><br><small>{{ p.category }}</small></td>
+<td>{{ p.price|money }}{% if p.old_price %}<br><small><s>{{ p.old_price|money }}</s></small>{% endif %}</td>
+<td><form method="post" action="{{ url_for('admin.product_stock', pid=p.id) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input class="num" type="number" min="0" name="stock" value="{{ p.stock }}"><button class="btn small ghost">Save</button></form></td>
+<td class="nowrap"><form method="post" action="{{ url_for('admin.product_toggle', pid=p.id) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small {{ '' if p.active else 'ghost' }}">{{ 'Live' if p.active else 'Hidden' }}</button></form>
+<form method="post" action="{{ url_for('admin.product_delete', pid=p.id) }}" class="inline"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn small danger" data-confirm="Delete {{ p.name }} permanently? Past orders keep their details. (Use Hidden instead to just remove it from the shop.)">Delete</button></form></td></tr>
+{% endfor %}</tbody></table></div>
+{% endblock %}

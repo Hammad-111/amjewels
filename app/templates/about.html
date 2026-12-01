@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Our Story – Why 316L Stainless Steel | AM Jewels{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="wrap"><span class="kicker">Our story</span><h1>Timeless elegance. Everyday luxury.</h1>
+<p>Fine-jewellery looks, built for real life.</p></div></section>
+<section class="section">
+  <div class="wrap split">
+    <div class="prose">
+      <h2>Why 316L stainless steel?</h2>
+      <p>Traditional artificial jewellery tarnishes after a few wears, while solid gold remains out of reach for daily styling. Every AM Jewels piece is sculpted from surgical-grade 316L stainless steel and finished with a vacuum-sealed 18K PVD gold plating.</p>
+      <ul class="ticks">
+        <li>{{ icon('check') }} Tarnish-resistant &amp; waterproof</li>
+        <li>{{ icon('check') }} Hypoallergenic and nickel-free</li>
+        <li>{{ icon('check') }} Luxury gift-ready packaging on every order</li>
+        <li>{{ icon('check') }} Accessible luxury, starting under Rs. 1,000</li>
+      </ul>
+      <a class="btn btn-gold" href="{{ url_for('shop.shop') }}">Explore the collection {{ icon('arrow') }}</a>
+    </div>
+    <div class="about-art" aria-hidden="true"><div class="ring-art"></div></div>
+  </div>
+</section>
+{% endblock %}

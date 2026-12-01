@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} | AM Jewels{% endblock %}
+{% block content %}
+<section class="page-hero slim"><div class="wrap"><span class="kicker">Policies</span><h1>{{ title }}</h1></div></section>
+<section class="section tight">
+  <div class="wrap narrow prose">
+    {% for kind, val in sections %}
+      {% if kind == 'h' %}<h2>{{ val }}</h2>
+      {% elif kind == 'ul' %}<ul>{% for li in val %}<li>{{ li }}</li>{% endfor %}</ul>
+      {% else %}<p>{{ val }}</p>{% endif %}
+    {% endfor %}
+    {% if faqs %}<div class="faq">{% for q, a in faqs %}<details open><summary>{{ q }} {{ icon('down') }}</summary><p>{{ a }}</p></details>{% endfor %}</div>{% endif %}
+    <p class="small muted mt">Last updated {{ year }}. Questions? <a href="{{ url_for('shop.contact') }}">Contact us</a>.</p>
+  </div>
+</section>
+{% endblock %}

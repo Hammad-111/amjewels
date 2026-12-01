@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% from '_card.html' import card %}
+{% block body_class %}home{% endblock %}
+{% block head %}
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Store","name":"AM Jewels","url":cfg.SITE_URL,"telephone":"+"+cfg.WHATSAPP_NUMBER,"email":cfg.CONTACT_EMAIL,"areaServed":"PK","sameAs":["https://www.instagram.com/"+cfg.INSTAGRAM_HANDLE]}|tojson }}</script>
+{% endblock %}
+{% block content %}
+<!-- HERO -->
+<section class="hero hero-xl glow-zone dark" id="hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="kicker rv" style="--d:0">18K gold-plated · 316L stainless steel</span>
+      <h1 class="mega" aria-label="Timeless elegance. Everyday luxury.">
+        <span class="w"><i style="--i:0">Timeless</i></span> <span class="w"><i style="--i:1">elegance.</i></span><br>
+        <em><span class="w"><i style="--i:2">Everyday</i></span> <span class="w"><i style="--i:3">luxury.</i></span></em>
+      </h1>
+      <p class="lead rv" style="--d:5">Jewellery that never tarnishes, never turns green and never fears a splash of water. Made to be worn every day, priced to be loved.</p>
+      <div class="hero-cta rv" style="--d:6">
+        <a class="btn btn-gold magnetic" href="{{ url_for('shop.shop') }}">Shop the collection {{ icon('arrow') }}</a>
+        <a class="btn btn-ghost magnetic" href="{{ url_for('shop.shop', collection='Under Rs. 1,000') }}">Under Rs. 1,000</a>
+      </div>
+      <div class="metals rv" style="--d:7" role="group" aria-label="Preview the ring in a different metal">
+        <span>Preview in</span>
+        <button type="button" class="sw sw-gold" data-metal="gold" data-label="18K Gold" aria-pressed="true" aria-label="18K Gold"></button>
+        <button type="button" class="sw sw-rose" data-metal="rose" data-label="Rose Gold" aria-pressed="false" aria-label="Rose Gold"></button>
+        <button type="button" class="sw sw-silver" data-metal="silver" data-label="Silver" aria-pressed="false" aria-label="Silver"></button>
+        <b id="metal-label">18K Gold</b>
+      </div>
+    </div>
+    <div class="hero-stage rv" style="--d:3">
+      <canvas id="hero-canvas" aria-label="Interactive 3D gold ring. Drag to rotate." role="img"></canvas>
+      <div class="stage-fallback" id="stage-fallback" hidden><img src="{{ featured[0].image if featured else '' }}" alt=""></div>
+      <span class="stage-hint" id="stage-hint">Drag to rotate · scroll to explore</span>
+    </div>
+  </div>
+  <div class="wrap stats">
+    <div class="stat-glass"><b>316L</b><span>Surgical-grade steel</span></div>
+    <div class="stat-glass"><b>18K</b><span>PVD gold finish</span></div>
+    <div class="stat-glass"><b>0</b><span>Tarnish. Ever.</span></div>
+    <div class="stat-glass"><b>7-day</b><span>Easy exchange</span></div>
+  </div>
+</section>
+
+<!-- GIANT MARQUEE -->
+<div class="giant-marquee dark" aria-hidden="true">
+  <div class="gm-track">{% for i in range(2) %}<span>Timeless elegance</span><i>✦</i><span class="outline">Everyday luxury</span><i>✦</i>{% endfor %}</div>
+</div>
+
+<!-- CATEGORIES (bento) -->
+<section class="section dark glow-zone">
+  <div class="wrap">
+    <header class="section-head reveal"><span class="eyebrow">Shop by style</span><h2>Find your signature piece</h2></header>
+    <div class="bento-cats">
+      {% for c in cat_info %}
+      <a class="cat-tile reveal" href="{{ url_for('shop.shop', category=c.name) }}" data-tilt data-tilt-max="6">
+        <img src="{{ c.image }}" alt="" loading="lazy" width="500" height="600">
+        <span class="cat-label"><b>{{ c.name }}</b><small>{{ c.count }} piece{{ 's' if c.count != 1 }} {{ icon('arrow') }}</small></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLERS rail -->
+<section class="section dark rail-section glow-zone">
+  <div class="wrap">
+    <header class="section-head reveal"><span class="eyebrow">Most loved</span><h2>Best sellers</h2>
+      <p>The pieces our customers reach for again and again.</p></header>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Best selling jewellery">
+    {% for p in featured %}<div class="rail-item">{{ card(p) }}</div>{% endfor %}
+  </div>
+  <div class="wrap rail-foot">
+    <button type="button" class="round" data-rail="-1" aria-label="Previous">{{ icon('arrow', 'flip') }}</button>
+    <a class="btn btn-ghost" href="{{ url_for('shop.shop') }}">View all jewellery {{ icon('arrow') }}</a>
+    <button type="button" class="round" data-rail="1" aria-label="Next">{{ icon('arrow') }}</button>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="promo holo reveal">
+      <div>
+        <span class="kicker">Launch offer</span>
+        <h2>20% off your first order</h2>
+        <p>Use the code at checkout. Plus free delivery on orders over {{ cfg.FREE_SHIPPING_THRESHOLD|money }}.</p>
+      </div>
+      <div class="promo-code">
+        <button type="button" class="code-big" data-copy="AMLAUNCH20" aria-label="Copy promo code AMLAUNCH20">AMLAUNCH20</button>
+        <small>Tap to copy</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY (bento) -->
+<section class="section dark glow-zone">
+  <div class="wrap">
+    <header class="section-head reveal"><span class="eyebrow">The difference</span><h2>Why 316L stainless steel?</h2>
+      <p>Costume jewellery fades in weeks. Solid gold is out of reach for daily wear. We built the third option.</p></header>
+    <div class="bento">
+      <article class="bn bn-a reveal glass" data-tilt data-tilt-max="4">{{ icon('drop') }}<h3>Waterproof &amp; tarnish-free</h3><p>Shower, swim, sweat. A vacuum-sealed 18K PVD gold finish stays bright.</p><div class="orb" aria-hidden="true"></div></article>
+      <article class="bn bn-b reveal glass" data-tilt data-tilt-max="4">{{ icon('shield') }}<h3>Skin-safe</h3><p>Hypoallergenic, nickel-free steel made for all-day wear.</p></article>
+      <article class="bn bn-c reveal glass" data-tilt data-tilt-max="4"><b class="big-num">Rs. 999</b><p>Luxury that starts under a thousand rupees.</p></article>
+      <article class="bn bn-d reveal glass" data-tilt data-tilt-max="4">{{ icon('gift') }}<h3>Gift-ready</h3><p>Signature packaging on every order.</p></article>
+      <article class="bn bn-e reveal glass" data-tilt data-tilt-max="4">{{ icon('truck') }}<h3>COD Pakistan-wide</h3><p>Pay when it arrives. 1–5 day delivery.</p></article>
+    </div>
+  </div>
+</section>
+
+{% if reviews %}
+<section class="section section-tint">
+  <div class="wrap">
+    <header class="section-head reveal"><span class="eyebrow">Loved across Pakistan</span><h2>Customer reviews</h2></header>
+    <div class="review-grid">
+      {% for r in reviews %}
+      <figure class="review reveal">
+        <div class="stars" aria-label="{{ r.rating }} out of 5">{% for i in range(r.rating) %}{{ icon('star') }}{% endfor %}</div>
+        <blockquote>{{ r.body }}</blockquote>
+        <figcaption><b>{{ r.name }}</b>{% if r.city %} · {{ r.city }}{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- INSTAGRAM -->
+<section class="section {{ 'section-tint' if reviews else '' }}">
+  <div class="wrap insta">
+    <div class="reveal">
+      <span class="eyebrow">Follow along</span>
+      <h2>@{{ cfg.INSTAGRAM_HANDLE }}</h2>
+      <p>New drops, styling ideas and customer favourites first on Instagram.</p>
+      <a class="btn btn-dark" href="https://www.instagram.com/{{ cfg.INSTAGRAM_HANDLE }}" target="_blank" rel="noopener noreferrer">{{ icon('insta') }} Follow on Instagram</a>
+    </div>
+    <div class="insta-mosaic">
+      {% for p in featured[:4] %}<a href="https://www.instagram.com/{{ cfg.INSTAGRAM_HANDLE }}" target="_blank" rel="noopener noreferrer" class="reveal"><img src="{{ p.image }}" alt="" loading="lazy" width="300" height="300"></a>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section {{ '' if reviews else 'section-tint' }}">
+  <div class="wrap narrow">
+    <header class="section-head reveal"><span class="eyebrow">Good to know</span><h2>Frequently asked questions</h2></header>
+    <div class="faq reveal">
+      {% for q, a in faqs %}<details><summary>{{ q }} {{ icon('down') }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </div>
+    <p class="center mt"><a class="link" href="{{ url_for('shop.policy', key='faqs') }}">See all FAQs</a></p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/hero3d.js') }}?v=2" defer></script>{% endblock %}

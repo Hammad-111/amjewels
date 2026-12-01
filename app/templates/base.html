@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}AM Jewels – Stainless Steel Jewellery in Pakistan | Timeless Elegance. Everyday Luxury.{% endblock %}</title>
+  <meta name="description" content="{% block desc %}Tarnish-free, waterproof 18K gold-plated stainless steel jewellery in Pakistan. Cash on Delivery nationwide. Timeless Elegance. Everyday Luxury.{% endblock %}">
+  <meta name="theme-color" content="#2C1E16">
+  <link rel="canonical" href="{{ cfg.SITE_URL }}{{ request.path }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AM Jewels">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.desc() }}">
+  {% block og_image %}{% endblock %}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232C1E16'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='28' font-weight='700' text-anchor='middle' fill='%23D4AF37'%3EAM%3C/text%3E%3C/svg%3E">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=2">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/modern.css') }}?v=4">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% include '_icons.html' %}
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="announce">
+  <span class="dot"></span>
+  <span><strong>Launch offer:</strong> use code <button type="button" class="code-chip" data-copy="AMLAUNCH20">AMLAUNCH20</button> for 20% off</span>
+  <span class="sep">•</span>
+  <span class="hide-sm">Free delivery over {{ cfg.FREE_SHIPPING_THRESHOLD|money }} · Cash on Delivery</span>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="wrap bar">
+    <a href="{{ url_for('shop.home') }}" class="brand" aria-label="AM Jewels home">
+      <span class="emblem">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF2C6"/><stop offset=".3" stop-color="#D4AF37"/><stop offset=".65" stop-color="#AA8024"/><stop offset="1" stop-color="#F6E299"/></linearGradient></defs>
+          <circle cx="60" cy="60" r="54" fill="none" stroke="url(#g1)" stroke-width="2"/>
+          <path d="M76 20 78 26 84 28 78 30 76 36 74 30 68 28 74 26Z" fill="url(#g1)"/>
+          <text x="31" y="72" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="44" fill="url(#g1)">A</text>
+          <text x="54" y="72" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="42" fill="url(#g1)">M</text>
+          <path d="M26 67C18 52 88 24 96 42 102 55 76 66 56 67" fill="none" stroke="url(#g1)" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text"><b>AM JEWELS</b><i>Timeless Elegance</i></span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="{{ url_for('shop.shop') }}">Shop</a>
+      <a href="{{ url_for('shop.shop', collection='New Arrivals') }}">New Arrivals</a>
+      <a href="{{ url_for('shop.shop', category='Gift Sets') }}">Gift Sets</a>
+      <a href="{{ url_for('shop.shop', collection='Sale Collection') }}">Sale</a>
+      <a href="{{ url_for('shop.about') }}">Our Story</a>
+      <a href="{{ url_for('shop.contact') }}">Contact</a>
+    </nav>
+
+    <div class="actions">
+      <a class="pill-btn" href="{{ url_for('shop.track') }}">{{ icon('package') }}<span class="hide-sm">Track order</span></a>
+      <button class="bag-btn" type="button" data-open-cart aria-label="Open shopping bag">
+        {{ icon('bag') }}<span class="badge" id="cart-badge" hidden>0</span>
+      </button>
+      <button class="menu-btn" type="button" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">{{ icon('menu') }}</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">{% block content %}{% endblock %}</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand-text light"><b>AM JEWELS</b><i>Timeless Elegance. Everyday Luxury.</i></div>
+      <p class="foot-about">Tarnish-free, waterproof 18K gold-plated 316L stainless steel jewellery, delivered across Pakistan.</p>
+      <a class="foot-social" href="https://www.instagram.com/{{ cfg.INSTAGRAM_HANDLE }}" target="_blank" rel="noopener noreferrer">{{ icon('insta') }} @{{ cfg.INSTAGRAM_HANDLE }}</a>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="{{ url_for('shop.shop', category='Rings') }}">Rings</a>
+      <a href="{{ url_for('shop.shop', category='Earrings') }}">Earrings</a>
+      <a href="{{ url_for('shop.shop', category='Bracelets') }}">Bracelets</a>
+      <a href="{{ url_for('shop.shop', category='Necklaces') }}">Necklaces</a>
+      <a href="{{ url_for('shop.shop', category='Gift Sets') }}">Gift Sets</a>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <a href="{{ url_for('shop.track') }}">Track order</a>
+      <a href="{{ url_for('shop.policy', key='shipping') }}">Shipping</a>
+      <a href="{{ url_for('shop.policy', key='returns') }}">Returns &amp; exchange</a>
+      <a href="{{ url_for('shop.policy', key='faqs') }}">FAQs</a>
+      <a href="{{ url_for('shop.contact') }}">Contact</a>
+    </div>
+    <div>
+      <h4>Reach us</h4>
+      <a href="{{ wa_link }}" target="_blank" rel="noopener noreferrer">{{ icon('chat') }} WhatsApp {{ cfg.PHONE_DISPLAY }}</a>
+      <a href="tel:{{ cfg.PHONE_DISPLAY|replace('-','') }}">{{ icon('phone') }} {{ cfg.PHONE_DISPLAY }}</a>
+      <a href="mailto:{{ cfg.CONTACT_EMAIL }}">{{ icon('mail') }} {{ cfg.CONTACT_EMAIL }}</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© {{ year }} AM Jewels · shopamjewels.com</span>
+    <span class="foot-links"><a href="{{ url_for('shop.policy', key='privacy') }}">Privacy</a><a href="{{ url_for('shop.policy', key='terms') }}">Terms</a></span>
+  </div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true" tabindex="-1">
+  <div class="drawer-head">
+    <h2>Your Bag <span id="drawer-count"></span></h2>
+    <button type="button" class="icon-btn" data-close-cart aria-label="Close bag">{{ icon('x') }}</button>
+  </div>
+  <div class="ship-meter"><p id="ship-msg"></p><div class="bar-track"><div id="ship-bar"></div></div></div>
+  <div class="drawer-body" id="drawer-items"></div>
+  <div class="drawer-foot" id="drawer-foot" hidden>
+    <div class="row"><span>Subtotal</span><b id="drawer-subtotal"></b></div>
+    <p class="muted small">Shipping and promo codes are applied at checkout.</p>
+    <a class="btn btn-gold block" href="{{ url_for('shop.checkout') }}">Checkout securely {{ icon('arrow') }}</a>
+  </div>
+</aside>
+
+<!-- Quick view -->
+<div class="modal" id="quickview" hidden role="dialog" aria-modal="true" aria-label="Quick view">
+  <div class="modal-card" id="quickview-card"></div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script type="application/json" id="boot">{{ {'freeShip': cfg.FREE_SHIPPING_THRESHOLD, 'shipFee': cfg.SHIPPING_FEE, 'maxQty': cfg.MAX_QTY_PER_ITEM}|tojson }}</script>
+<script src="{{ url_for('static', filename='js/app.js') }}?v=2" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
