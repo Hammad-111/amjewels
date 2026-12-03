@@ -624,7 +624,9 @@ class ProductionAndMigrationTests(Base):
             self.assertNotIn("7-day", html, path)
             self.assertNotIn("easy exchange", html, path)
             self.assertNotIn("7-day exchange", html, path)
-        self.assertEqual(self.c.get("/policy/returns").status_code, 404)
+        r_ret = self.c.get("/policy/returns")
+        self.assertEqual(r_ret.status_code, 301)
+        self.assertTrue(r_ret.location.endswith("/policy/terms"))
         self.assertNotIn("/policy/returns", self.c.get("/sitemap.xml").get_data(as_text=True))
         self.assertIn("do not offer returns or exchanges", self.c.get("/policy/terms").get_data(as_text=True).lower())
 

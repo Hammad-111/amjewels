@@ -170,6 +170,8 @@ def contact():
 
 @bp.route("/policy/<key>")
 def policy(key):
+    if key == "returns":
+        return redirect(url_for("shop.policy", key="terms"), code=301)
     pol = content.POLICIES.get(key)
     if key == "faqs":
         return render_template("policy.html", title="Frequently Asked Questions", sections=[],
