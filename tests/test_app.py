@@ -618,6 +618,34 @@ class ProductionAndMigrationTests(Base):
         self.assertEqual(r_health.status_code, 200)
         self.assertEqual(r_health.get_json(), {"status": "ok"})
 
+    def test_no_exchange_policy_and_deleted_products_stay_deleted(self):
+        for path in ("/", "/shop", "/checkout", "/product/aurelia-orbit-solitaire-ring"):
+            html = self.c.get(path).get_data(as_text=True).lower()
+            self.assertNotIn("7-day", html, path)
+            self.assertNotIn("easy exchange", html, path)
+            self.assertNotIn("7-day exchange", html, path)
+        self.assertEqual(self.c.get("/policy/returns").status_code, 404)
+        self.assertNotIn("/policy/returns", self.c.get("/sitemap.xml").get_data(as_text=True))
+        self.assertIn("do not offer returns or exchanges", self.c.get("/policy/terms").get_data(as_text=True).lower())
+
+        # Deleting all demo products must NOT resurrect them when app restarts
+        with self.app.app_context():
+            from app.db import get_db
+            get_db().execute("DELETE FROM products")
+            self.assertEqual(get_db().execute("SELECT COUNT(*) FROM products").fetchone()[0], 0)
+        restarted = create_app({
+            "DATABASE_URL": "",
+            "DATABASE_PATH": self.app.config["DATABASE_PATH"],
+            "UPLOAD_DIR": self.app.config["UPLOAD_DIR"],
+            "STORAGE_TYPE": "local",
+            "TESTING": True,
+            "ADMIN_PASSWORD": "s3cret-pass",
+            "ADMIN_PASSWORD_HASH": None,
+        })
+        with restarted.app_context():
+            from app.db import get_db
+            self.assertEqual(get_db().execute("SELECT COUNT(*) FROM products").fetchone()[0], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

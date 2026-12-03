@@ -13,17 +13,6 @@ POLICIES = {
             ("p", "Standard nationwide shipping is {shipping_fee}. Delivery is free on orders of {free_threshold} or more (after any discount)."),
         ],
     },
-    "returns": {
-        "title": "Return & Exchange Policy",
-        "sections": [
-            ("p", "Every order is inspected before dispatch. If something is not right, we will make it right."),
-            ("h", "7-day easy exchange"),
-            ("ul", ["Exchanges are accepted within 7 days of delivery if an item arrives damaged or if you need a different ring size.",
-                    "Items must be unworn and returned in the original AM Jewels packaging.",
-                    "For hygiene reasons, earrings cannot be exchanged once unsealed unless defective on arrival."]),
-            ("p", "To start an exchange, message us on WhatsApp ({phone}) with your Order ID and an unboxing photo or video."),
-        ],
-    },
     "privacy": {
         "title": "Privacy Policy",
         "sections": [
@@ -40,6 +29,7 @@ POLICIES = {
                     "For Cash on Delivery orders, please be available at the address and phone number provided. We may call to confirm before dispatch.",
                     "For Easypaisa and bank-transfer orders, dispatch happens after payment is verified.",
                     "Product photos are for illustration; slight colour variations may occur due to screens and lighting.",
+                    "All orders are final — we do not offer returns or exchanges. Every parcel is carefully inspected before dispatch.",
                     "We may cancel an order if an item becomes unavailable or the details provided cannot be verified, with a full refund of any payment received."]),
         ],
     },

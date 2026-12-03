@@ -348,8 +348,10 @@ def _init_db_postgres(cfg: dict):
             # Prevent race when multiple workers boot at the same time
             db.execute("SELECT pg_advisory_xact_lock(987654321)")
             _run_migrations(db)
-            if db.execute("SELECT COUNT(*) AS n FROM products").fetchone()["n"] == 0:
-                _seed(db)
+            if not db.execute("SELECT 1 FROM schema_migrations WHERE version = 'seed_initial'").fetchone():
+                if db.execute("SELECT COUNT(*) AS n FROM products").fetchone()["n"] == 0:
+                    _seed(db)
+                db.execute("INSERT INTO schema_migrations (version) VALUES ('seed_initial') ON CONFLICT DO NOTHING")
 
 
 def _init_db_sqlite(cfg: dict):
@@ -357,8 +359,10 @@ def _init_db_sqlite(cfg: dict):
     try:
         conn.executescript(SCHEMA_SQLITE)
         db = _ConnectionWrapper(conn, False)
-        if db.execute("SELECT COUNT(*) AS n FROM products").fetchone()["n"] == 0:
-            _seed(db)
+        if conn.execute("PRAGMA user_version").fetchone()[0] == 0:
+            if db.execute("SELECT COUNT(*) AS n FROM products").fetchone()["n"] == 0:
+                _seed(db)
+            conn.execute("PRAGMA user_version = 1")
     finally:
         conn.close()
 
